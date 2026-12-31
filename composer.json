@@ -11,7 +11,7 @@
     },
     "require": {
         "php": "^8.2",
-        "seviaflow/core": "^0.1@beta",
+        "seviaflow/core": "^0.1.0-beta.2",
         "illuminate/support": "^12.0|^13.0",
         "illuminate/console": "^12.0|^13.0",
         "illuminate/database": "^12.0|^13.0"

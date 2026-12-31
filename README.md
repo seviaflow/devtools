@@ -45,10 +45,11 @@ This package is in beta and is licensed under the [MIT License](LICENSE). You ma
 
 Install DevTools as a `require-dev` dependency alongside Core or UI. It is part of the free SeviaFlow edition.
 
-Install the beta with Composer:
+For the beta.2 release, install the matching published packages with Composer (once tagged):
 
 ```bash
-composer require --dev seviaflow/devtools:^0.1@beta
+composer require seviaflow/core:^0.1.0-beta.2
+composer require --dev seviaflow/devtools:^0.1.0-beta.2
 ```
 
 ## Commands
@@ -60,13 +61,16 @@ php artisan seviaflow:discover
 php artisan seviaflow:make-resource UserResource --model=User
 ```
 
+Keep Core as an explicit root requirement: Composer does not inherit dependency
+stability flags. Do not lower the host’s global minimum-stability to dev.
+
 ## Local Checks
 
 For local development against a Core checkout, register a temporary path repository in your Composer root; do not commit it:
 
 ```bash
 composer validate --strict
-composer config repositories.seviaflow-core '{"type":"path","url":"../core","options":{"symlink":true,"versions":{"seviaflow/core":"0.1.x-dev"}}}'
+composer config repositories.seviaflow-core '{"type":"path","url":"../core","options":{"symlink":true,"versions":{"seviaflow/core":"0.1.0-beta.2"}}}'
 composer update
 composer check
 ```
